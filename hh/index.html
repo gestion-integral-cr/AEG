@@ -1,0 +1,23 @@
+---
+layout: null
+---
+{%- comment -%}
+Publicar únicamente reportes de colaboradores en hh/AAAA-MM-DD/index.html.
+La fecha es el miércoles de cierre. El primer informe conserva su URL original.
+{%- endcomment -%}
+{%- assign ultimo = '2026-12-16' -%}
+{%- assign archivo = '16-dic-2026/index.html' -%}
+{%- for informe in site.static_files -%}
+  {%- assign partes = informe.path | split: '/' -%}
+  {%- if partes.size == 4 and partes[1] == 'hh' and partes[3] == 'index.html' -%}
+    {%- assign fecha = partes[2] -%}
+    {%- assign numeros = fecha | remove: '-' | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' -%}
+    {%- assign guion1 = fecha | slice: 4 -%}
+    {%- assign guion2 = fecha | slice: 7 -%}
+    {%- if fecha.size == 10 and guion1 == '-' and guion2 == '-' and numeros == '' and fecha > ultimo -%}
+      {%- assign ultimo = fecha -%}
+      {%- assign archivo = fecha | append: '/index.html' -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{% include_relative {{ archivo }} %}
