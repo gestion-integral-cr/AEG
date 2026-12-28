@@ -41,7 +41,7 @@ picker.options[0].text+=' · Último';
 function view(){
 const past=picker.selectedIndex>0;
 document.body.classList.toggle('aegViewing',past);
-if(past)frame.src=picker.value;else frame.removeAttribute('src');
+if(past)frame.src=picker.value+"?rev={{ site.time | date: '%s' }}";else frame.removeAttribute('src');
 window.scrollTo(0,0);
 }
 picker.onchange=view;
